@@ -187,9 +187,6 @@ footer a{display:block;padding:.1rem 0}footer a:hover{color:var(--fg)}
 .dr .btn{justify-content:center;width:100%;opacity:.55;cursor:not-allowed}
 .sc{position:fixed;inset:0;background:rgba(23,23,23,.35);z-index:79;opacity:0;pointer-events:none;transition:opacity .4s}
 .sc.on{opacity:1;pointer-events:auto}
-.cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:95;transition:width .3s cubic-bezier(.2,.9,.3,1.3),height .3s cubic-bezier(.2,.9,.3,1.3),margin .3s cubic-bezier(.2,.9,.3,1.3)}
-.cur.big{width:72px;height:72px;margin:-36px 0 0 -36px}
-@media (pointer:coarse){.cur{display:none}}
 .rv{opacity:0;transform:translateY(70px) scale(.96);filter:blur(10px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.3,1.1),filter .9s}
 .rv.in{opacity:1;transform:none;filter:none}
 .idx a{position:relative;isolation:isolate;overflow:hidden}
@@ -831,10 +828,8 @@ hdr();upd();syncOrders();loadCat();
 $('#go').onclick=function(){var v=$('#em').value.trim(),m=$('#msg');if(!/^\S+@\S+\.\S+$/.test(v)){m.style.color='var(--a)';return m.textContent='Enter a valid email, like you@example.com.'}m.style.color='';send('New poster drops','Please add me to updates for new poster drops: '+v,function(l){m.textContent=l?'Your email app should open. Send the message to join.':'You are on the list.'},function(){m.style.color='var(--a)';m.textContent='Could not subscribe. Try again later.'})};
 /* loop */
 var bar=$('#bar');
-var cur2=document.createElement('div');cur2.className='cur';if(matchMedia('(pointer:fine)').matches)document.body.appendChild(cur2);
-var mx=-60,my=-60,ccx=-60,ccy=-60,ly=scrollY,sp=0,ln=document.querySelectorAll('.h1 .ln'),mqs=[].slice.call(document.querySelectorAll('.mq div'));
+var mx=-60,my=-60,ly=scrollY,sp=0,ln=document.querySelectorAll('.h1 .ln'),mqs=[].slice.call(document.querySelectorAll('.mq div'));
 addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY});
-addEventListener('pointerover',function(e){cur2.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,.card,.bd,input')))});
 var logoEl=$('.logo');if(logoEl){logoEl.addEventListener('pointermove',function(e){if(rm)return;var r=logoEl.getBoundingClientRect();logoEl.style.setProperty('--ly',(((e.clientX-r.left)/r.width-.5)*14)+'deg');logoEl.style.setProperty('--lx',(-((e.clientY-r.top)/r.height-.5)*14)+'deg')});logoEl.addEventListener('pointerleave',function(){logoEl.style.setProperty('--lx','0deg');logoEl.style.setProperty('--ly','0deg')})}
 var igSec=$('#ig'),igSt=$('#igstage');
 if(igSec&&igSt){
@@ -848,7 +843,6 @@ var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
 document.querySelectorAll('.head,.proc>div,.bd,.ig .big,.sg').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4*.08)+'s';rio.observe(el)});
 function fly(el){var r=el.getBoundingClientRect(),t=$('#bagbtn').getBoundingClientRect(),c=el.cloneNode(true);c.classList.add('fly');c.style.transform='';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.style.height=r.height+'px';document.body.appendChild(c);if(rm){c.remove();return}c.animate([{transform:'none',opacity:1},{transform:'translate('+(t.left+t.width/2-r.left-r.width/2)+'px,'+(t.top+t.height/2-r.top-r.height/2)+'px) scale(.08) rotate(25deg)',opacity:.4}],{duration:800,easing:'cubic-bezier(.6,0,.3,1)'}).onfinish=function(){c.remove()}}
 function tick(){cx+=(px-cx)*.18;cy+=(py-cy)*.18;pv.style.transform='translate('+cx+'px,'+cy+'px) rotate('+((px-cx)*.08)+'deg)';bar.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
-ccx+=(mx-ccx)*.28;ccy+=(my-ccy)*.28;cur2.style.transform='translate('+ccx+'px,'+ccy+'px)';
 var y=scrollY;sp+=((y-ly)-sp)*.1;ly=y;var rate=1+Math.min(7,Math.abs(sp)*.35);mqs.forEach(function(d){var a=d.getAnimations()[0];if(a)a.playbackRate=rate});
 if(y<innerHeight*1.6){ln[0].style.transform='translateX('+(-y*.14)+'px)';ln[1].style.transform='translateX('+(y*.14)+'px)';[].forEach.call(stack.children,function(c,n){c.style.rotate=(y*.05*(n+1))+'deg'})}
 if(!rm&&!document.hidden)raf=requestAnimationFrame(tick)}var raf;tick();document.addEventListener('visibilitychange',function(){if(!document.hidden&&!rm){cancelAnimationFrame(raf);tick()}});addEventListener('scroll',function(){bar.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
